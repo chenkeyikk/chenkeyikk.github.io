@@ -1,0 +1,15 @@
+body,button,select,header h1,nav strong,.navbar-brand,.name,.stat-number,.section-title,.project-title{font-family:'Microsoft YaHei','PingFang SC',sans-serif}
+:root{--font-display:'Microsoft YaHei','PingFang SC',sans-serif;--font-body:var(--font-display)}
+body b,body .series,body em,body small{font-family:Arial,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+body header h1{letter-spacing:0}body .navbar-brand,body .name,body .stat-number,body nav strong,body header h1{font-family:var(--font-display)}
+.jump{display:flex;gap:10px 24px;flex-wrap:wrap;margin:22px 0 32px;color:#ff9f43}
+#growth section{margin:0}#growth b{margin:22px 0 16px;color:#ff9f43}
+#plan,#accounts,#conversion{margin:36px 0 24px;scroll-margin-top:16px}
+#period{justify-content:flex-start;margin:22px 0}
+#mix .series,#clients .series{grid-template-columns:minmax(100px,22%) 1fr 86px}
+#mix .series span,#clients .series span,#yoy .series span{background:#ff6b9d}
+#mix .series:first-of-type span,#clients .series:first-of-type span,#yoy .series:nth-of-type(3) span{background:#ff9f43}
+.series{font-variant-numeric:tabular-nums}
+#clients .series{margin:10px 0}
+#mix p,#clients p{margin-top:18px}
+@media(max-width:720px){#growth section+section{margin-top:16px}.jump{font-size:14px;gap:12px}#period button{flex:auto}#mix .series,#clients .series{font-size:13px;grid-template-columns:94px 1fr 72px}}

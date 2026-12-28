@@ -21,7 +21,7 @@ async function loadProjects() {
     const container = document.getElementById('projects-container');
 
     try {
-        const response = await fetch('projects.json');
+        const response = location.protocol === 'file:' ? {ok:true,json:()=>window.archiveData} : await fetch('projects.json');
         if (!response.ok) {
             throw new Error('无法加载项目数据');
         }
