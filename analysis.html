@@ -23,7 +23,7 @@ i{display:block;height:12px;border-radius:3px;background:#383838}i span{display:
 <nav><a href="index.html#work">← Keyi Chen</a><span>全页为虚构数据 · 不代表实际业绩</span></nav>
 <header><small>UIE　 /　 REGIONAL OPERATIONS</small>
 <h1>华南赛区的年度规划与首季复盘</h1>
-<p>我和两名同事负责华南赛区的学校合作与参赛服务。做年度规划时，我按赛程拆分收款目标。季度复盘时，我把订单和学校名单放在一起看，找出报名变化最大的学校和年级。</p></header>
+<p>年度目标按各项赛事的报名和收款时间分配到季度。首季复盘从收入差额入手，对照学校名单和订单，定位报名人数变化最大的学校和年级。</p></header>
 <div class="jump"><a href="#growth">同比增长</a><a href="#plan">年度拆解</a><a href="#accounts">学校贡献</a><a href="#conversion">复赛报名</a></div>
 <div class="compare" id="growth">
 <section><small>01　/　9-11 月</small><div class="row"><h2>订单净实收</h2><select id="scope" aria-label="收入范围"><option>全部项目</option><option>个人赛初复赛</option></select></div>
@@ -31,14 +31,14 @@ i{display:block;height:12px;border-radius:3px;background:#383838}i span{display:
 <section><small>Q1　/　财务统计</small><h2>季度任务完成率</h2>
 <b>72%</b><i><span style="width:72%;background:#ff9f43"></span></i>
 <div class="row"><p>完成 144</p><p>目标 200</p></div>
-<p>还差 56 个收入点。翻看各项目的明细，个人赛初复赛就差了 48 点。我把这部分单独拿出来，逐校看报名记录。</p></section></div>
-<p class="muted">本案例用虚构的收入点代替金额。同比只比较同一时段的净订单；考核按财务确认的收入计算，两者分开统计。</p>
-<section id="plan"><small>02　/　年度规划</small><h2>1,000 个收入点，什么时候能完成？</h2>
+<p>首季收入比目标少 56 点，其中个人赛初赛和复赛占 48 点。复盘重点因此落在各校的报名进度上。</p></section></div>
+<p class="muted">本案例用虚构的收入点代替金额。同比只比较同一时段的订单净实收；考核按财务确认的收入计算，两者分开统计。</p>
+<section id="plan"><small>02　/　年度规划</small><h2>全年 1,000 个收入点如何分配到各季度？</h2>
 <p>秋季先看初复赛报名，冬季加上冬训营，春季是全国赛报名高峰。按收款时间排下来，四个季度的任务差别很大。</p>
 <div id="period" class="row"><button>全年</button><button>Q1 · 9-11 月</button><button>Q2 · 12-2 月</button><button>Q3 · 3-5 月</button><button>Q4 · 6-8 月</button></div>
 <div id="mix" aria-live="polite"></div></section>
-<section id="accounts"><small>03　/　上一完整赛季</small><div class="row"><h2>学校带来的收入集中在哪儿？</h2><select id="group" aria-label="学校贡献分组"><option>按收入排名</option><option>按合作情况</option></select></div>
-<p>做年度计划时，我先算每所学校过去带来多少收入，再和老师确认今年哪些学部继续参加。下图只统计能对应到学校的订单。</p>
+<section id="accounts"><small>03　/　上一完整赛季</small><div class="row"><h2>哪些学校贡献的收入最多？</h2><select id="group" aria-label="学校贡献分组"><option>按收入排名</option><option>按合作情况</option></select></div>
+<p>按校汇总上赛季收入，再向教师确认本季继续参赛的学部，估算续办规模。下图仅统计能对应到学校的订单。</p>
 <div id="clients" aria-live="polite"></div></section>
 <div id="conversion"><small>04　/　个人赛</small><h2>同样是九十多名学生报名，两所学校该怎么跟进？</h2>
 <p>第三季，A 校有 320 名晋级学生还没收到通知。B 校的通知基本发完了，但收到通知后只有两成学生付费。选 A 校或 B 校，可以看到两种情况的差别。</p></div>
@@ -52,7 +52,7 @@ i{display:block;height:12px;border-radius:3px;background:#383838}i span{display:
 <div class="compare"><section><div class="row"><h2>三个赛季对比</h2><select id="metric" aria-label="对比指标"><option>付费人数</option><option>晋级率</option><option>通知触达率</option><option>晋级后付费率</option></select></div><div id="bars"></div><p id="delta"></p></section>
 <section><div class="row"><h2>如果提高转化率</h2><button id="reset">还原</button></div>
 <label for="rate">收到通知后付费的比例 <output id="value"></output></label><input id="rate" type="range" min="0" max="100" step=".1"><p id="result" aria-live="polite"></p><div class="muted">固定当前触达人数，只改变付费比例。结果四舍五入至整数。</div></section></div>
-<section><h2>跟老师核实后，我改了跟进时间</h2><p>有一次，寄宿学校的部分学生提前离校，老师只发了部分通知。我们约好返校后再补发，分两批看报名情况。后来做周复盘，我会先核对各校的通知日期和报名截止日，再比较转化率。</p></section>
+<section><h2>寄宿学校分两批发放晋级通知</h2><p>部分寄宿生提前离校，未能在放假前收到通知。与教师约定返校后补发，两批学生的报名情况分开统计。每周比较各校报名率前，先核对通知发放日和报名截止日，避免把报名时间较短误判为意愿较低。</p></section>
 <footer><a href="index.html#work">← 返回作品集</a></footer>
 <script>
 const el=id=>document.getElementById(id), data=[
@@ -101,12 +101,12 @@ const tasks=[['个人赛初复赛',160,110,10,0,112],['个人赛全国赛',20,20
 function plan(i){
 el('period').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 const v=tasks.map(a=>i?a[i]:a.slice(1,5).reduce((s,n)=>s+n,0)),sum=v.reduce((s,n)=>s+n)
-el('mix').innerHTML=v.map((n,k)=>bar(tasks[k][0],n,sum,i===1?tasks[k][5]+' / '+n:n+' · '+Math.round(100*n/sum)+'%')).join('')+'<p><strong>'+(i?'Q'+i:'全年')+'目标 '+fmt(sum)+' 点</strong>　'+['四季分别为 200、250、310、240 点。选一个季度看各项目分配。','右侧为完成 / 目标。个人赛初复赛少了 48 点，占季度缺口的 86%。','初复赛和冬训营合计 205 点。两项都需要在放假前联系到家长。','全国赛占本季目标的一半以上。我会先看有多少家庭具备报名资格。','夏令营占比最高，暑期前就要确认家庭的出行时间。'][i]+'</p>'
+el('mix').innerHTML=v.map((n,k)=>bar(tasks[k][0],n,sum,i===1?tasks[k][5]+' / '+n:n+' · '+Math.round(100*n/sum)+'%')).join('')+'<p><strong>'+(i?'Q'+i:'全年')+'目标 '+fmt(sum)+' 点</strong>　'+['四季分别为 200、250、310、240 点。选一个季度看各项目分配。','右侧为完成 / 目标。个人赛初复赛少了 48 点，占季度缺口的 86%。','初复赛和冬训营合计 205 点。两项都需要在放假前联系到家长。','全国赛占本季目标的一半以上。需先核对具备报名资格的家庭数量。','夏令营占比最高，暑期前就要确认家庭的出行时间。'][i]+'</p>'
 }
 function accounts(){
 const list=[130,90,45,40,30,25,20,10,6,4],g=el('group').selectedIndex
 const pairs=g?[['连续合作 · 5 校',275],['恢复合作 · 2 校',70],['首次合作 · 3 校',55]]:list.map((n,i)=>['学校 '+String.fromCharCode(65+i),n])
-el('clients').innerHTML=pairs.map(([l,n])=>bar(l,n,400,n+' · '+pct(n/400))).join('')+'<p><strong>10 所学校共 400 点，平均每校 40 点。</strong> '+(g?'连续合作的学校贡献近七成。新校第一次组织比赛，我会先帮老师把报名流程走一遍。':'前两所学校占了 55%，另有六所低于平均值。要估算新校能带来多少收入，直接套用平均值容易高估。')+'</p>'
+el('clients').innerHTML=pairs.map(([l,n])=>bar(l,n,400,n+' · '+pct(n/400))).join('')+'<p><strong>10 所学校共 400 点，平均每校 40 点。</strong> '+(g?'连续合作的学校贡献近七成。首次合作的学校缺少往届数据，可先与教师确认参赛年级和预计人数。':'前两所学校占了 55%，另有六所低于平均值。要估算新校能带来多少收入，直接套用平均值容易高估。')+'</p>'
 }
 el('group').onchange=accounts;el('scope').onchange=growth
 el('period').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>plan(i))

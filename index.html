@@ -8,7 +8,9 @@
 @media(max-width:700px){nav{gap:12px;font-size:14px}nav strong{font-size:18px}header{padding:26px 6%;display:block;position:relative}header img{position:absolute;right:6%;top:22px;width:66px}header small{font-size:10px}h1{font-size:34px;margin-bottom:28px}summary{grid-template-columns:1fr auto;font-size:17px}summary small{grid-column:1/-1}details p{margin:0 0 24px}section{padding-top:40px}article{grid-template-columns:1fr 1fr}article img:last-child{display:none}h2{font-size:24px}}
 </style>
 <style>summary span{grid-column:2}summary:after{grid-column:3}article a img{display:block!important}article a{font-weight:bold}article img{margin-bottom:10px}header h1{letter-spacing:-.04em}header p{max-width:30em}summary:hover:after{transform:scale(1.15)}@media(max-width:700px){summary span{grid-column:1}summary:after{grid-column:2}article a:last-child{display:none}header p{margin-top:38px}html[lang=en] h1{font-size:29px}nav a:last-of-type{display:none}}</style>
-<body><nav><strong>Keyi Chen.</strong><a href="#work"><span lang="zh">运营案例</span><span lang="en">Cases</span></a><a href="#visual"><span lang="zh">内容与设计</span><span lang="en">Design</span></a><a href="#sfk"><span lang="zh">教育项目</span><span lang="en">Projects</span></a><a href="#contact"><span lang="zh">联系我</span><span lang="en">Contact</span></a><button onclick="let en=document.documentElement.lang==='en';document.documentElement.lang=en?'zh-CN':'en';this.textContent=en?'EN':'中文'">EN</button></nav>
+<body>
+<a class="skip" href="#work"><span lang="zh">跳到精选案例</span><span lang="en">Skip to selected work</span></a>
+<nav aria-label="Portfolio"><strong>Keyi Chen.</strong><a href="#work"><span lang="zh">精选案例</span><span lang="en">Selected work</span></a><a href="#visual"><span lang="zh">内容与设计</span><span lang="en">Design</span></a><a href="#sfk"><span lang="zh">教育项目</span><span lang="en">Education projects</span></a><a href="#contact"><span lang="zh">联系我</span><span lang="en">Contact</span></a><button type="button" id="language" aria-label="Switch to English">EN</button></nav>
 <style>
 body{background:#0a0a0a;color:#f5f5f5;color-scheme:dark}
 header{background:#191919}small,a:hover,button:hover,summary:hover{color:#ff9f43}
@@ -16,10 +18,61 @@ header a,details,footer{border-color:#424242}details p,header p{color:#cccccc}
 .enter{display:inline-block;background:#ff9f43;color:#0a0a0a;padding:10px 18px;border-radius:8px;font-weight:bold}
 .enter:hover{background:#ff6b9d;color:#0a0a0a}
 </style>
+<style>
+body{--ink:#0a0a0a;--surface:#191919;--text:#f5f5f5;--quiet:#ccc;--amber:#ff9f43;--pink:#ff6b9d}
+.skip{position:absolute;z-index:2;top:12px;left:12px;background:var(--amber);color:var(--ink);padding:8px 12px;transform:translateY(-160%)}
+.skip:focus{transform:none;color:var(--ink)}
+:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+#about h1{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+#work .case-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#work .case-index button{border:1px solid #404040;border-radius:12px;background:var(--surface);text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;color:var(--text);padding:18px 20px;line-height:1.5}
+#work .case-index button[aria-pressed=true],#work .case-index button:hover{border-color:var(--amber)}
+#work .case-index button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:inset 0 3px var(--amber)}
+.case-proof{font-size:14px;color:var(--amber);font-variant-numeric:tabular-nums}
+.case-index button:nth-child(2) .case-proof{color:var(--pink)}
+.case-index strong{font-size:19px}
+.case-summary{color:var(--quiet);font-size:14px}
+.case-action{margin-top:auto;padding-top:3px;color:var(--amber);font-size:14px}
+#work .study{scroll-margin-top:22px}
+.study:not([hidden]){row-gap:24px}
+header p,.study p,.case-summary,.sample{line-height:1.8;text-wrap:pretty;line-break:strict}
+h3,.case-index strong{text-wrap:balance}
+.topics{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0 32px}
+.topics div{flex:1 1 150px;border-top:2px solid var(--amber);padding-top:10px}
+.topics dt{font-weight:bold;color:var(--amber)}
+.topics dd{margin:6px 0;color:#ccc;line-height:1.65;font-size:15px}
+@media(max-width:540px){.topics div{flex-basis:100%}}
+.community-case{grid-column:1/-1;min-width:0}
+.community-case .post-pair,.community-case .gazette{display:grid;gap:clamp(14px,3vw,34px);margin-top:24px}
+.community-case .post-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+.community-case figure{margin:0}
+.community-case figcaption{margin-bottom:8px;font-weight:bold}
+.community-case img{width:100%;height:auto;display:block;border-radius:9px}
+.community-case a{display:block}
+.community-case a:hover img{outline:2px solid var(--amber)}
+.community-case figure p{margin:10px 0 0;font-size:15px}
+.post-status{display:inline-block;font-size:12px;color:var(--amber);margin-inline-start:6px;font-weight:normal}
+.community-case .gazette{grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;border-top:1px solid #424242;padding-top:26px;margin-top:32px}
+.community-case .gazette-note{font-size:14px;color:#bcbcbc}
+@media(min-width:701px) and (max-width:1010px){#work .case-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px){
+  #about{padding-block:34px}
+  #about img{max-width:290px;justify-self:end;aspect-ratio:4/4.65}
+  #work{padding-top:48px}
+}
+@media(max-width:700px){
+  body nav a:last-of-type{display:inline}
+  #work .case-index{grid-template-columns:1fr;gap:9px}
+  #work .case-index button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px}
+  .case-index strong,.case-summary{grid-column:1/-1}
+  .case-index strong{font-size:17px}
+  .case-action{grid-column:2;grid-row:1;padding:0}
+  .community-case .post-pair,.community-case .gazette{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 <header id="about"><div><small>SHENZHEN　 /　 PORTFOLIO</small><h1><span lang="zh">陈柯屹</span><span lang="en">Keyi Chen</span></h1>
-<b><span lang="zh">区域运营　·　客户成功　·　项目管理</span><span lang="en">Regional Operations · Customer Success · Project Management</span></b>
-<p><span lang="zh">在斯芬克，我和艺术家、公益机构一起为学生设计实践项目。后来加入 UIE，带领华南团队做英语赛事，负责学校合作、参赛服务和区域业绩分析。</span><span lang="en">At SFK, I developed student projects with artists and nonprofits. At UIE, I lead the South China team, working on school partnerships, participant services and regional performance.</span></p>
-<a href="#work"><span lang="zh">看运营案例</span><span lang="en">Explore cases</span> ↓</a><a href="sfk.html"><span lang="zh">看斯芬克作品</span><span lang="en">SFK archive · 中文</span> ↗</a></div><img src="images/profile.jpg" alt="Keyi Chen"></header>
+<b><span lang="zh">教育项目策划　·　区域运营　·　内容设计</span><span lang="en">Education programmes · Regional operations · Content design</span></b>
+<p><span lang="zh">我在深圳做教育项目。曾与艺术中心和公益机构合作，策划了 10 余个艺术与公益实践项目。现在带领两名专员运营华南赛区，负责学校合作、赛事交付和面向家庭的内容设计。</span><span lang="en">I design education programmes in Shenzhen. After developing over ten arts and community projects at SFK, I now lead two specialists working with schools, running competitions and creating content for families in South China.</span></p><a href="#work"><span lang="zh">看运营案例</span><span lang="en">Case studies</span> ↓</a><a href="#visual"><span lang="zh">看设计作品</span><span lang="en">Design work</span> ↓</a></div><img src="images/profile.jpg" alt="Keyi Chen"></header>
 <style>
 #work .choices{display:flex;gap:8px;flex-wrap:wrap}
 #work button{font:inherit;font-size:15px;border-color:#585858;padding:8px 15px}
@@ -32,14 +85,31 @@ header a,details,footer{border-color:#424242}details p,header p{color:#cccccc}
 .sample .marks{font-size:22px;letter-spacing:2px;color:#171717;background:#ffead5;border-radius:8px;padding:16px;text-align:center}
 @media(max-width:760px){.study:not([hidden]){grid-template-columns:100%;gap:20px}#work button{font-size:14px;padding:6px 10px}.sample{padding:18px}.sample .marks{font-size:17px}}
 </style>
+<style>
+#experience{scroll-margin-top:10px}
+#experience .feature{display:grid;grid-template-columns:1fr 1.15fr;background:#112d27;border-radius:22px;overflow:hidden;align-items:center;margin-top:12px}
+.feature .copy{padding:clamp(24px,4vw,52px)}
+.feature h3{font:500 clamp(34px,4.4vw,56px)/1.25 Georgia,SimSun,serif;color:#fff3d8;margin:14px 0}
+.feature p{color:#d6e2da;margin:18px 0;max-width:29em}
+.feature small{color:#f4d598}
+.feature .start{background:#f4d598;color:#132b23;border-radius:30px;padding:11px 22px;display:inline-block;font-weight:bold}
+.feature .art{display:flex;align-items:center;justify-content:center;gap:5%;padding:24px 0;background:radial-gradient(ellipse at 56% 65%,#49695a,transparent 68%);overflow:hidden}
+.feature .art img{width:36%;height:auto;border-radius:18px;outline:1px solid #a1c0a177;box-shadow:0 16px 35px #0006}
+.feature .art img:first-child{transform:rotate(-6deg) translateY(8%)}
+.feature .art img+img{transform:rotate(5deg) translateY(-6%)}
+.feature .art:hover img{outline-color:#f4d598}
+.feature details{border-color:#77938080;margin-top:20px}
+.feature summary{display:flex;justify-content:space-between;font-size:14px;padding:15px 0}
+.feature details p{font-size:14px;margin:0 0 12px}
+</style>
 <section id="work"><small>UIE　 /　 SPELLING BEE OF CHINA</small>
-<h2><span lang="zh">从学校合作到考务交付</span><span lang="en">Working with schools</span></h2>
-<div class="choices" id="guides">
-<button data-case="schools"><span lang="zh">学校合作与区域运营</span><span lang="en">School partnerships</span></button>
-<button data-case="guide"><span lang="zh">教师及家长使用指引</span><span lang="en">Teacher & parent guides</span></button>
-<button data-case="review"><span lang="zh">AI 辅助考务与流程优化</span><span lang="en">AI-assisted marking</span></button>
+<h2><span lang="zh">精选案例</span><span lang="en">Selected work</span></h2>
+<div class="case-index" id="guides" aria-label="Selected cases">
+<button type="button" id="pick-schools" data-case="schools" aria-controls="schools" aria-pressed="true"><span class="case-proof"><span lang="zh">29 个校区</span><span lang="en">29 campuses</span></span><strong><span lang="zh">学校合作与区域运营</span><span lang="en">School partnerships & regional operations</span></strong><span class="case-summary"><span lang="zh">怎样让备赛和缴费按不同进度推进？</span><span lang="en">How can practice start before payments close?</span></span><span class="case-action"><span lang="zh">查看案例</span><span lang="en">View case</span> <span aria-hidden="true">↓</span></span></button>
+<button type="button" id="pick-guide" data-case="guide" aria-controls="guide" aria-pressed="false"><span class="case-proof"><span lang="zh">4 份报名材料</span><span lang="en">4 registration samples</span></span><strong><span lang="zh">教师及家长使用指引</span><span lang="en">Teacher & parent guides</span></strong><span class="case-summary"><span lang="zh">怎样让家长在手机上找对报名入口？</span><span lang="en">Registration guides, session times and a bilingual email.</span></span><span class="case-action"><span lang="zh">查看作品</span><span lang="en">View samples</span> <span aria-hidden="true">↓</span></span></button>
+<button type="button" id="pick-review" data-case="review" aria-controls="review" aria-pressed="false"><span class="case-proof"><span lang="zh">2,587 份答卷</span><span lang="en">2,587 exam papers</span></span><strong><span lang="zh">AI 辅助考务与流程优化</span><span lang="en">AI-assisted marking & review</span></strong><span class="case-summary"><span lang="zh">阅卷机无法寄到香港，如何在一周内确认晋级名单？</span><span lang="en">Marking across 16 Hong Kong schools, with a sample review log.</span></span><span class="case-action"><span lang="zh">查看案例</span><span lang="en">View case</span> <span aria-hidden="true">↓</span></span></button>
 </div>
-<div id="schools" class="study">
+<div id="schools" aria-labelledby="pick-schools" tabindex="-1" class="study">
 <style>
 #schools:not([hidden]){row-gap:26px}
 .south{grid-column:1/-1;border-bottom:1px solid #444;padding-bottom:10px}
@@ -54,56 +124,60 @@ header a,details,footer{border-color:#424242}details p,header p{color:#cccccc}
 </style>
 <div class="south">
 <small>SOUTH CHINA / <span lang="zh">华南团队成果</span><span lang="en">Team results</span></small>
-<h3><span lang="zh">覆盖 <strong>29 个校区</strong>，初赛考量 <strong>23,121 人</strong></span><span lang="en">29 campuses, 23,121 expected first-round participants</span></h3>
-<p><span lang="zh">我带领两名专员走访学校、开展教师培训，跟进 46 个学校或学部的参赛安排，最终有 35 个确认参赛。</span><span lang="en">I led a team of two specialists on school visits and teacher training. Of the 46 schools and divisions we contacted, 35 confirmed participation.</span></p>
+<h3><span lang="zh">29 个校区，约 2.3 万人参赛</span><span lang="en">29 campuses and approximately 23,000 participants</span></h3>
+<p><span lang="zh">2026/27 赛季，我带队逐校确认参赛年级、人数和考试日期，与英语组教师协调赛程并组织培训。35 个学校或学部确认参赛。</span><span lang="en">In 2026/27, my team confirmed year groups, headcounts and dates with each school. I coordinated schedules and trained teachers across 35 participating schools and divisions.</span></p>
 <div class="mix" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="labels"><b><span lang="zh">连续参赛 21 个</span><span lang="en">21 returning</span></b><b><span lang="zh">首次参赛 8 个</span><span lang="en">8 new</span></b><b><span lang="zh">恢复参赛 6 个</span><span lang="en">6 reactivated</span></b></div>
-<p><span lang="zh">新拓学校和学部带来 1,626 人的初赛考量。我们重新联系中断合作的学校，找到新的负责老师，恢复参赛的学校和学部又带来 4,851 人。两项合计 <strong>6,477 人</strong>，占本季初赛考量的 28%。</span><span lang="en">New schools and divisions accounted for 1,626 expected participants. Reconnecting with former partners brought another 4,851. Together they represented 28% of the season’s projected first-round participation.</span></p>
-<p><span lang="zh">第一季度（9 月至 11 月），华南赛区全品类订单净实收同比增长 <strong>164.7%</strong>，有效付费订单数同比增长 <strong>92.6%</strong>。</span><span lang="en">In Q1 (September to November), net receipts across all regional programmes grew <strong>164.7%</strong> year on year. Paid orders rose <strong>92.6%</strong>.</span></p>
+<div class="labels"><b><span lang="zh">连续参赛 21 个</span><span lang="en">21 continuing</span></b><b><span lang="zh">首次参赛 8 个</span><span lang="en">8 new</span></b><b><span lang="zh">恢复参赛 6 个</span><span lang="en">6 returning after a break</span></b></div>
+<p><span lang="zh">第一次参赛的学校需要了解赛制和分工。对于恢复参赛的学校，我先确认负责人是否变动，再核对往年的报名和备赛安排。</span><span lang="en">New partners needed a walkthrough of the rules and responsibilities. With returning schools, I first checked who was coordinating and reviewed the previous registration and practice arrangements.</span></p>
+
 </div>
-<div><small>SCHOOL PARTNERSHIPS</small><h3><span lang="zh">一所新校第一次集体报名</span><span lang="en">A school’s first group registration</span></h3>
-<p><span lang="zh">学校想统一收费，家长却要先确认孩子是否参加。学校需要一份准确的名单，英语组还要留出备赛时间。</span><span lang="en">The school wanted one payment, but families needed time to decide. Teachers also needed a confirmed roster before coaching could begin.</span></p>
-<p><span lang="zh">我和竞赛负责人先定下家长回复、名单确认和对公付款三个日期，再把每一步交给对应的老师或财务同事跟进。</span><span lang="en">I agreed on three dates with the school coordinator: family responses, final roster and bank transfer. We identified who would follow up at each step.</span></p>
+<div><small>SCHOOL PARTNERSHIPS</small><h3><span lang="zh">备赛名单与缴费名单，何时各用一份？</span><span lang="en">When does a school need two rosters?</span></h3>
+<p><span lang="zh">一所首次参赛的学校希望统一收取复赛费用，再向组委会汇款。英语组需要提前安排备赛，财务则要等家长缴费后才能确认开票人数。</span><span lang="en">A first-time partner school wanted to collect fees and make a single transfer. The English department needed an early list for coaching, while finance needed a final count for the invoice.</span></p>
+<p><span lang="zh">我和校方分别约定家长回复、名单提交和汇款日期。英语组先用意向名单排课，财务以实际缴费记录核定人数，临近截止再逐项核对差异。</span><span lang="en">We set separate dates for family responses, final entries and payment. Teachers used expressions of interest to plan practice. Finance used confirmed payments for invoicing. I reconciled the lists before the deadline.</span></p>
 <a class="enter" href="analysis.html"><span lang="zh">经营分析演示（模拟数据）</span><span lang="en">Analysis demo · simulated data · 中文</span> →</a></div>
-<div class="sample"><small><span lang="zh">学校合作记录 · 节选</span><span lang="en">Partnership notes</span></small>
-<h4><span lang="zh">教师沟通</span><span lang="en">Teacher briefing</span></h4><span lang="zh">我制作英文介绍，和外籍老师逐项确认赛制、报名方式及备赛安排。</span><span lang="en">I prepared an English presentation and reviewed the rules, registration and preparation with international teachers.</span>
-<h4><span lang="zh">家长确认</span><span lang="en">Family confirmation</span></h4><span lang="zh">校方发邮件征询意向，英语组协助备赛。我跟进名单变化，按实际缴费人数开票。</span><span lang="en">The school emailed families and the English department supported practice. I tracked roster changes and arranged invoicing based on payments collected.</span>
-<h4><span lang="zh">财务核对</span><span lang="en">Payment check</span></h4><span lang="zh">校内已缴费和我方已到账分开记录。复盘时，待汇款的订单不算实收。</span><span lang="en">I tracked school collections separately from transfers received. Pending transfers stayed out of cash receipts.</span></div></div>
-<div id="guide" class="study" hidden>
+<div class="sample"><small><span lang="zh">协调步骤</span><span lang="en">Coordination steps</span></small>
+<h4><span lang="zh">教师沟通</span><span lang="en">Teacher briefing</span></h4><span lang="zh">制作英文赛事介绍，与外籍教师逐项核对赛制、报名方式和备赛安排。</span><span lang="en">Prepared an English briefing and reviewed the rules, registration process and practice schedule with international teachers.</span>
+<h4><span lang="zh">家长确认</span><span lang="en">Family confirmation</span></h4><span lang="zh">校方通过邮件征询家长意向。报名截止后，逐项核对学生名单和校内缴费记录。</span><span lang="en">The school invited families to register by email. Checked the final roster against the school’s payment records.</span>
+<h4><span lang="zh">财务核对</span><span lang="en">Payment check</span></h4><span lang="zh">分开记录家长向学校缴费和学校向组委会汇款的日期，按实际到账时间统计收入。</span><span lang="en">Tracked family payments and school transfers separately, recording receipts only when funds reached the organiser.</span></div></div>
+<div id="guide" aria-labelledby="pick-guide" tabindex="-1" class="study" hidden>
 <div><small>TEACHER & FAMILY GUIDES</small>
 <h3><span lang="zh">从老师发通知，到家长完成报名</span><span lang="en">From a class notice to registration</span></h3>
-<p><span lang="zh">老师要把报名通知发到班级群，家长打开小程序后却经常找不到入口。我把操作拆成六步，做成中英文两版，方便老师随通知一起转发。</span><span lang="en">Families often struggled to find the registration link. I made a six-step guide in Chinese and English for teachers to share with the class notice.</span></p>
+<p><span lang="zh">家长最常问的是去哪里报名、在哪里找查询码。我把这两个入口标在流程图上，分别制作个人报名图和校内双语指引。比赛临近时，教师还可单独转发场次表，方便家长核对到校时间。新版指引在华南使用后，重复咨询明显减少，项目组将原稿推广至全国。</span><span lang="en">Parents often asked where to register and how to find their code. Developed a step-by-step guide for families, bilingual instructions for schools and a separate timetable teachers could share before the event. Repeat questions fell and the project team adopted the guides nationwide.</span></p>
 <div class="choices">
-<button data-doc="guide-cn">中文流程图</button><button data-doc="guide-en">English guide</button>
-<button data-doc="teacher"><span lang="zh">教师转发通知</span><span lang="en">Class notice</span></button>
+<button data-doc="guide-cn"><span lang="zh">个人报名</span><span lang="en">Individual entry</span></button><button data-doc="group"><span lang="zh">校内报名指引</span><span lang="en">School registration</span></button>
+<button data-doc="schedule"><span lang="zh">家长场次表</span><span lang="en">Session timetable</span></button>
 <button data-doc="family"><span lang="zh">双语家长邮件</span><span lang="en">Bilingual email</span></button></div>
 <p id="caption" aria-live="polite"></p>
 <a class="enter" id="full" target="_blank" rel="noopener" href="guide-cn.html"><span lang="zh">放大查看</span><span lang="en">Open full size</span> ↗</a>
-<p style="font-size:14px;margin-top:20px"><span lang="zh">中英文流程图为原版作品，学生姓名、小程序码和联系方式已遮挡。</span><span lang="en">Original registration guides with student names, mini program codes and contact details redacted.</span></p></div>
+<p style="font-size:14px"><span lang="zh">原图已遮挡个人信息、二维码及联系方式。</span><span lang="en">Personal data, codes and contact details are masked.</span></p></div>
 <iframe id="preview" title="操作指引作品预览" style="width:100%;height:620px;max-height:75vh;background:white;border:0;border-radius:12px"></iframe></div>
 <script>
 const captions=[
 ['先让家长找到通知书上的查询码，再对照图示完成注册。最后一步把两种方案放在一起，方便比较。','Parents locate their code first, then follow the screens and compare packages.'],
-['英文版保留了小程序里的英文按钮名称，家长可以逐项对照。','The guide uses the same English labels parents see in the app.'],
-['老师可以直接复制正文。文末单独列出通知、流程图和回放的发送顺序。','The teacher can copy the notice and follow the sharing instructions at the end.'],
-['有的学校假期后才发纸质证书。我把延期日期和查询码写进邮件，家长不用等到返校再报名。','Certificates were due after the holidays. The email included the revised deadline and a code so families could register sooner.']]
+['中英文对照，页首先列报名截止时间，正文分为三步：进入小程序、输入查询码、提交并支付。','The bilingual guide puts the deadline first, followed by three steps: open the mini programme, enter the code and pay.'],
+['同一年级可能分属不同场次。场次表用颜色区分组别，将签到和开考时间分列，方便家长核对。','Students in the same year may attend different sessions. Colours distinguish groups, and separate columns show check-in and start times.'],
+['纸质证书要等假期结束后才能发放。邮件附上查询码和延期后的截止日期，家长在假期内即可报名。','The school distributed certificates after the holidays. The email included the code and revised deadline so families could register during the break.']]
 const samples=document.querySelectorAll('[data-doc]')
 samples.forEach((button,i)=>button.onclick=()=>{
 samples.forEach(b=>b.setAttribute('aria-pressed',b===button))
-const file=button.dataset.doc+'.html'
-document.getElementById('preview').src=file
+const photo=['group','schedule'].includes(button.dataset.doc)
+const file=button.dataset.doc+(photo?'-redacted.png':'.html')
+const frame=document.getElementById('preview')
+frame.removeAttribute('srcdoc')
+if(photo) frame.srcdoc='<style>body{margin:0}img{width:100%;display:block}</style><img alt="Registration sample" src="'+file+'">'
+else frame.src=file
 document.getElementById('full').href=button.dataset.doc.startsWith('guide-')?'registration-'+button.dataset.doc.slice(-2)+'.png':file
 document.getElementById('caption').innerHTML='<span lang="zh">'+captions[i][0]+'</span><span lang="en">'+captions[i][1]+'</span>'
 })
 samples[0].click()
 </script>
-<div id="review" class="study" hidden>
+<div id="review" aria-labelledby="pick-review" tabindex="-1" class="study" hidden>
 <div style="grid-column:1/-1;border-bottom:1px solid #444;padding-bottom:8px"><small>HONG KONG / EXAM OPERATIONS</small>
 <h3><span lang="zh">香港赛区：<strong style="color:#ff9f43">16 所学校</strong>，<strong style="color:#ff9f43">2,587 份答卷</strong></span><span lang="en">Hong Kong: 16 schools, 2,587 exam papers</span></h3>
-<p><span lang="zh">我和团队完成了 16 所学校的初赛阅卷，按校整理成绩单和待核对清单。老师可以直接查到哪些姓名或班级需要确认，核对后再按校出具晋级名单。</span><span lang="en">My team and I marked 2,587 papers and prepared results and review lists for each school. Teachers could quickly identify names and classes to check before we issued each school’s list of qualifiers.</span></p></div>
+<p><span lang="zh">阅卷机未能按期运抵香港，改用扫描件辅助阅卷。华南与香港团队在一周内完成阅卷、核定晋级名单并印制证书。</span><span lang="en">When the scanner shipment to Hong Kong fell through, the South China and Hong Kong teams switched to scanned copies. Together they marked the papers, confirmed qualifiers and printed certificates within a week.</span></p></div>
 <div><h3><span lang="zh">哪些答卷需要人工复核？</span><span lang="en">Which papers needed a second look?</span></h3>
-<p><span lang="zh">香港和广东的阅卷时间撞在一起。我提出由香港团队按学校分批扫描，先处理电子卷，核对姓名时再回看原卷。</span><span lang="en">With marking under way in both Hong Kong and Guangdong, I proposed scanning papers locally by school and checking names against the originals.</span></p>
-<p><span lang="zh">我用 AI 辅助识别填涂答案。遇到漏涂或多选，先标记，再由人工对照试卷。低年级手写题直接交给人工批改。</span><span lang="en">I used AI to read marked answers and flag missing or multiple marks for manual checks. Handwritten responses from younger pupils went directly to human reviewers.</span></p>
+<p><span lang="zh">提出由香港团队分校扫描答卷，华南团队分批阅卷。原卷留在当地，方便教师核对手写姓名和班级。</span><span lang="en">Proposed scanning papers by school in Hong Kong and sending batches to South China for marking. Teachers kept the originals to verify handwritten names and classes.</span></p>
+<p><span lang="zh">AI 识别填涂答案，累计处理约 4 小时。漏涂、多选等情况由阅卷老师对照原卷判断，低年级手写题由人工批改。</span><span lang="en">AI processing took about four hours in total. Markers checked missing or multiple marks against the originals and graded handwritten answers from younger pupils manually.</span></p>
 <div class="choices"><button data-paper="clean"><span lang="zh">正常填涂</span><span lang="en">Clear</span></button><button data-paper="blank"><span lang="zh">漏涂</span><span lang="en">Missing</span></button><button data-paper="double"><span lang="zh">多选</span><span lang="en">Multiple</span></button></div></div>
 <div class="sample" aria-live="polite"><small><span lang="zh">复核示意 · 非实时识别</span><span lang="en">Simulated review · no live AI</span></small>
 <h3><span lang="zh">第 7 题 · 单选</span><span lang="en">Question 7 · Select one</span></h3>
@@ -124,27 +198,54 @@ samples[0].click()
 .proof a:hover{outline:2px solid #ff9f43}
 @media(max-width:760px){.proof .pair{display:block}.proof .wide{overflow:auto}.proof .wide img{width:960px;max-width:none}}
 </style>
-<div class="proof"><small>HONG KONG　/　<span lang="zh">阅卷工作底稿</span><span lang="en">Review records</span></small>
-<h3><span lang="zh">单校实例：一所中学的 66 份答卷</span><span lang="en">School example: 66 papers from one secondary school</span></h3>
-<p><span lang="zh">这一批里，有一张答卷上手写的班级和填涂的班级不一致。我把它标在逐题记录和成绩单里，留给老师对照原卷确认。</span><span lang="en">On one paper, the handwritten class differed from the shaded selection. I flagged it in both the marking log and the results sheet for the teacher to check.</span></p>
-<div class="pair"><figure><h4><span lang="zh">逐题记录 - 核对栏</span><span lang="en">Marking log - flags</span></h4>
-<a href="hk-detail.png" target="_blank" rel="noopener"><img src="hk-detail.png" alt="逐题记录节选，黄色为待核姓名"></a>
-<figcaption><span lang="zh">黄色标出尚未认清的姓名。老师可以先看这些行，不用从头找起。</span><span lang="en">Yellow marks names that still need checking, so teachers can go straight to the flagged rows.</span></figcaption></figure>
-<figure><h4><span lang="zh">阅卷核对表 - 按年级汇总</span><span lang="en">Review counts by grade</span></h4>
-<a href="hk-audit.png" target="_blank" rel="noopener"><img src="hk-audit.png" alt="66 份有效试卷，16 个姓名、1 个班级待核"></a>
-<figcaption><strong><span lang="zh">16 个姓名、1 个班级待核。</span><span lang="en">16 names and 1 class to check.</span></strong> <span lang="zh">七年级有 9 个姓名待核，我会优先把这部分发给对应老师。</span><span lang="en">Grade 7 accounts for nine of the names, so I would start with that teacher.</span></figcaption></figure></div>
-<figure><h4><span lang="zh">成绩单 - 给校方核对的版本</span><span lang="en">Results sheet for school review</span></h4>
-<a class="wide" href="hk-main.png" target="_blank" rel="noopener"><img src="hk-main.png" alt="成绩单原表节选，学校、学生信息与个人分数均已遮挡"></a>
-<figcaption><span lang="zh">总分和四个部分的分数并排列出。校方核对时先留空「是否晋级」，等赛区确认后再填。</span><span lang="en">Each total sits beside four section scores. The qualification field stays blank until the regional team confirms the results.</span></figcaption></figure>
-<small><span lang="zh">原表局部 · 已遮挡个人记录 · 点击图片放大</span><span lang="en">Original excerpts · Personal records masked · Click to enlarge</span></small></div></div>
-</section>
+<div class="proof"><small><span lang="zh">校方核对示意 · 已匿名重绘</span><span lang="en">School review · anonymised reconstruction</span></small><h3><span lang="zh">66 份答卷，老师先核对哪些？</span><span lang="en">Where should a teacher start with 66 papers?</span></h3><p><span lang="zh">一所学校有 16 处姓名待确认，还有一份答卷的手写班级与填涂班级不一致。我把这些疑点单独标出，让老师对照原卷确认，再更新成绩单。</span><span lang="en">I flagged 16 names and one class discrepancy so teachers could check the originals before updating the results.</span></p><div class="reviewrow"><div><strong><span lang="zh">姓名难辨</span><span lang="en">Unclear name</span></strong><p><span lang="zh">回看手写栏，按校方名单核实。</span><span lang="en">Compare handwriting with the school roster.</span></p></div><div><strong><span lang="zh">班级不一致</span><span lang="en">Class mismatch</span></strong><p><span lang="zh">保留两种记录，交由教师确认。</span><span lang="en">Keep both entries until a teacher confirms.</span></p></div><div><strong><span lang="zh">晋级待定</span><span lang="en">Qualification pending</span></strong><p><span lang="zh">成绩先核对，晋级栏暂留空白。</span><span lang="en">Verify scores first. Leave qualification blank.</span></p></div></div></div></div></section>
 <script>
-for(const [key,first] of [['case','schools'],['paper','blank']]){
- const buttons=document.querySelectorAll('[data-'+key+']')
- function select(id){for(const b of buttons){const active=b.dataset[key]===id;b.setAttribute('aria-pressed',active);document.getElementById(b.dataset[key]).hidden=!active}}
- for(const b of buttons)b.onclick=()=>select(b.dataset[key])
- select(key==='case'&&[location.search.slice(1),location.hash.slice(1)].includes('review')?'review':key==='case'&&(location.hash==='#guides'||location.search==='?guides')?'guide':first)
+const languageButton=document.getElementById('language');
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ languageButton.textContent=lang==='en'?'中文':'EN';
+ languageButton.setAttribute('aria-label',lang==='en'?'切换为中文':'Switch to English');
 }
+try{setLanguage(localStorage.getItem('portfolio-language')==='en'?'en':'zh-CN')}catch{}
+languageButton.addEventListener('click',()=>{
+ const lang=document.documentElement.lang==='en'?'zh-CN':'en';
+ setLanguage(lang);
+ try{localStorage.setItem('portfolio-language',lang)}catch{}
+});
+const cases=[...document.querySelectorAll('[data-case]')];
+function selectCase(id, move=false){
+ for(const button of cases){
+  const active=button.dataset.case===id;
+  button.setAttribute('aria-pressed',active);
+  document.getElementById(button.dataset.case).hidden=!active;
+ }
+ if(move){
+  const panel=document.getElementById(id);
+  panel.focus({preventScroll:true});
+  panel.scrollIntoView({block:'start'});
+ }
+}
+function caseFromUrl(){
+ const key=location.hash.slice(1)||location.search.slice(1);
+ return key==='guides'?'guide':cases.find(button=>button.dataset.case===key)?.dataset.case;
+}
+for(const button of cases)button.addEventListener('click',()=>{
+ const id=button.dataset.case;
+ try{history.pushState(null,'','#'+id)}catch{}
+ selectCase(id,true);
+});
+addEventListener('hashchange',()=>selectCase(caseFromUrl()||'schools'));
+selectCase(caseFromUrl()||'schools');
+const papers=document.querySelectorAll('[data-paper]');
+function selectPaper(id){
+ for(const button of papers){
+  const active=button.dataset.paper===id;
+  button.setAttribute('aria-pressed',active);
+  document.getElementById(button.dataset.paper).hidden=!active;
+ }
+}
+for(const button of papers)button.addEventListener('click',()=>selectPaper(button.dataset.paper));
+selectPaper('blank');
 </script>
 <style>
 #visual{scroll-margin-top:10px}
@@ -161,10 +262,86 @@ for(const [key,first] of [['case','schools'],['paper','blank']]){
 #visual a:focus-visible,#visual button:focus-visible{outline:2px solid #ff9f43;outline-offset:4px}
 @media(max-width:840px){#visual .spread:not([hidden]){display:block}#visual .prints{margin-top:18px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#visual .filters{gap:4px 14px;font-size:14px}#visual .prints a{font-size:13px}nav strong{width:100%}nav{justify-content:flex-start}}
 </style>
-<section id="visual"><small>UIE　 /　 WECHAT MOMENTS</small><h2><span lang="zh">内容营销与视觉设计</span><span lang="en">Content marketing & visual design</span></h2><div class="filters"><button type="button" aria-controls="spread0" aria-pressed="true"><span lang="zh">拼词画报</span><span lang="en">Gazette</span></button><button type="button" aria-controls="spread1" aria-pressed="false"><span lang="zh">拼词小课堂</span><span lang="en">Word lessons</span></button><button type="button" aria-controls="spread2" aria-pressed="false"><span lang="zh">活动推广</span><span lang="en">Campaigns</span></button></div><div class="spread" id="spread0" ><div><small><span lang="zh">拼词画报</span><span lang="en">Gazette</span></small><h3><span lang="zh">把冠军故事变成亲子问答</span><span lang="en">From winning words to family games</span></h3><p><span lang="zh">为华南赛区客服朋友圈策划《华南拼词画报》，已发布多期。每期从一场真实比赛讲起，用老照片、决胜词和一道亲子题，把故事留给家长和孩子一起读。</span><span lang="en">I created a recurring WeChat series for families in South China. Each issue pairs a spelling bee story and an archival photograph with a word game for parents and children.</span></p></div><div class="prints" style="--cols:2"><a href="community-gazette-local.png" target="_blank" rel="noopener"><img loading="lazy" alt="第 01 期 · 旗语 / 01 · Semaphore" src="community-gazette-local.png"><b><span lang="zh">第 01 期 · 旗语</span><span lang="en">01 · Semaphore</span> ↗</b></a><a href="visual-gazette2.png" target="_blank" rel="noopener"><img loading="lazy" alt="第 02 期 · 八位冠军 / 02 · Eight champions" src="visual-gazette2.png"><b><span lang="zh">第 02 期 · 八位冠军</span><span lang="en">02 · Eight champions</span> ↗</b></a></div></div><div class="spread" id="spread1" hidden><div><small><span lang="zh">拼词小课堂</span><span lang="en">Word lessons</span></small><h3><span lang="zh">从身边的场景学拼读</span><span lang="en">Phonics close to home</span></h3><p><span lang="zh">《华南拼词小课堂》用珠江上的船和深圳湾的鱼串起两次互动，让孩子找出 ship 和 fish 里相同的发音。后续选题从广东荔枝延伸到跨年倒计时。</span><span lang="en">A boat on the Pearl River and a fish in Shenzhen Bay give children two chances to spot the same sound. Later lessons draw on local fruit and New Year’s Eve.</span></p></div><div class="prints" style="--cols:2"><a href="community-ship.png" target="_blank" rel="noopener"><img loading="lazy" alt="珠江夜游 · ship / Pearl River · ship" src="community-ship.png"><b><span lang="zh">珠江夜游 · ship</span><span lang="en">Pearl River · ship</span> ↗</b></a><a href="community-fish.png" target="_blank" rel="noopener"><img loading="lazy" alt="深圳湾 · fish / Shenzhen Bay · fish" src="community-fish.png"><b><span lang="zh">深圳湾 · fish</span><span lang="en">Shenzhen Bay · fish</span> ↗</b></a><a href="visual-lychee.png" target="_blank" rel="noopener"><img loading="lazy" alt="广东荔枝 · lychee / Guangdong · lychee" src="visual-lychee.png"><b><span lang="zh">广东荔枝 · lychee</span><span lang="en">Guangdong · lychee</span> ↗</b></a><a href="visual-countdown.png" target="_blank" rel="noopener"><img loading="lazy" alt="跨年特辑 · countdown / New Year · countdown" src="visual-countdown.png"><b><span lang="zh">跨年特辑 · countdown</span><span lang="en">New Year · countdown</span> ↗</b></a></div></div><div class="spread" id="spread2" hidden><div><small><span lang="zh">活动推广</span><span lang="en">Campaigns</span></small><h3><span lang="zh">倒计时里，每天换一个重点</span><span lang="en">Three days, three messages</span></h3><p><span lang="zh">广州冬训营优惠结束前，三张海报依次介绍营期、课程和优惠截止日。统一的蜜蜂形象和醒目数字方便家长识别系列。深圳城市赛则用现场情景和备赛提示提醒家庭安排练习。</span><span lang="en">The Guangzhou campaign moves from camp dates to course highlights and a final offer reminder. A separate Shenzhen poster helps families plan practice before the city round.</span></p></div><div class="prints" style="--cols:2"><a href="visual-three.png" target="_blank" rel="noopener"><img loading="lazy" alt="提前 3 天 · 营期 / 3 days · Dates" src="visual-three.png"><b><span lang="zh">提前 3 天 · 营期</span><span lang="en">3 days · Dates</span> ↗</b></a><a href="visual-two.png" target="_blank" rel="noopener"><img loading="lazy" alt="提前 2 天 · 课程 / 2 days · Classes" src="visual-two.png"><b><span lang="zh">提前 2 天 · 课程</span><span lang="en">2 days · Classes</span> ↗</b></a><a href="visual-one.png" target="_blank" rel="noopener"><img loading="lazy" alt="最后 1 天 · 提醒 / Last day · Reminder" src="visual-one.png"><b><span lang="zh">最后 1 天 · 提醒</span><span lang="en">Last day · Reminder</span> ↗</b></a><a href="visual-city.png" target="_blank" rel="noopener"><img loading="lazy" alt="深圳城市赛 · 备赛 / Shenzhen · Practice" src="visual-city.png"><b><span lang="zh">深圳城市赛 · 备赛</span><span lang="en">Shenzhen · Practice</span> ↗</b></a></div></div></section>
+<div id="community"></div><section id="visual"><small>UIE　 /　 WECHAT MOMENTS</small><h2><span lang="zh">内容营销与视觉设计</span><span lang="en">Content marketing & visual design</span></h2><p><span lang="zh">我为华南赛区的家长策划了两个栏目，用赛事故事做画报，用广州和深圳的生活场景设计亲子拼读练习。</span><span lang="en">I created a local WeChat series with stories from spelling history and phonics games drawn from everyday life in Guangzhou and Shenzhen.</span></p><div class="filters"><button type="button" aria-controls="spread0" aria-pressed="true"><span lang="zh">拼词画报</span><span lang="en">Gazette</span></button><button type="button" aria-controls="spread1" aria-pressed="false"><span lang="zh">拼词小课堂</span><span lang="en">Word lessons</span></button><button type="button" aria-controls="spread2" aria-pressed="false"><span lang="zh">活动推广</span><span lang="en">Campaigns</span></button></div><div class="spread" id="spread0" ><div><small><span lang="zh">拼词画报</span><span lang="en">Gazette</span></small><h3><span lang="zh">把冠军故事变成亲子问答</span><span lang="en">From winning words to family games</span></h3><p><span lang="zh">首期从 1946 年的决胜词 semaphore（旗语）切入，请孩子试着不用说话传递一句话。第二期讲述八人并列夺冠的故事。《华南拼词画报》已发布多期。</span><span lang="en">I created a recurring WeChat series for families in South China. Each issue pairs a spelling bee story and an archival photograph with a word game for parents and children.</span></p></div><div class="prints" style="--cols:2"><a href="community-gazette-local.png" target="_blank" rel="noopener"><img loading="lazy" alt="第 01 期 · 旗语 / 01 · Semaphore" src="community-gazette-local.png"><b><span lang="zh">第 01 期 · 旗语</span><span lang="en">01 · Semaphore</span> ↗</b></a><a href="visual-gazette2.png" target="_blank" rel="noopener"><img loading="lazy" alt="第 02 期 · 八位冠军 / 02 · Eight champions" src="visual-gazette2.png"><b><span lang="zh">第 02 期 · 八位冠军</span><span lang="en">02 · Eight champions</span> ↗</b></a></div></div><div class="spread" id="spread1" hidden><div><small><span lang="zh">拼词小课堂</span><span lang="en">Word lessons</span></small><h3><span lang="zh">从身边的场景学拼读</span><span lang="en">Phonics close to home</span></h3><p><span lang="zh">《华南拼词小课堂》用珠江上的船和深圳湾的鱼串起两次互动，让孩子找出 ship 和 fish 里相同的发音。后续选题从广东荔枝延伸到跨年倒计时。</span><span lang="en">A boat on the Pearl River and a fish in Shenzhen Bay give children two chances to spot the same sound. Later lessons draw on local fruit and New Year’s Eve.</span></p></div><div class="prints" style="--cols:2"><a href="community-ship.png" target="_blank" rel="noopener"><img loading="lazy" alt="珠江夜游 · ship / Pearl River · ship" src="community-ship.png"><b><span lang="zh">珠江夜游 · ship</span><span lang="en">Pearl River · ship</span> ↗</b></a><a href="community-fish.png" target="_blank" rel="noopener"><img loading="lazy" alt="深圳湾 · fish / Shenzhen Bay · fish" src="community-fish.png"><b><span lang="zh">深圳湾 · fish</span><span lang="en">Shenzhen Bay · fish</span> ↗</b></a><a href="visual-lychee.png" target="_blank" rel="noopener"><img loading="lazy" alt="广东荔枝 · lychee / Guangdong · lychee" src="visual-lychee.png"><b><span lang="zh">广东荔枝 · lychee</span><span lang="en">Guangdong · lychee</span> ↗</b></a><a href="visual-countdown.png" target="_blank" rel="noopener"><img loading="lazy" alt="跨年特辑 · countdown / New Year · countdown" src="visual-countdown.png"><b><span lang="zh">跨年特辑 · countdown</span><span lang="en">New Year · countdown</span> ↗</b></a></div></div><div class="spread" id="spread2" hidden><div><small><span lang="zh">活动推广</span><span lang="en">Campaigns</span></small><h3><span lang="zh">倒计时里，每天换一个重点</span><span lang="en">Three days, three messages</span></h3><p><span lang="zh">广州冬训营优惠结束前，三张海报依次介绍营期、课程和优惠截止日。统一的蜜蜂形象和醒目数字方便家长识别系列。深圳城市赛则用现场情景和备赛提示提醒家庭安排练习。</span><span lang="en">The Guangzhou campaign moves from camp dates to course highlights and a final offer reminder. A separate Shenzhen poster helps families plan practice before the city round.</span></p></div><div class="prints" style="--cols:2"><a href="visual-three.png" target="_blank" rel="noopener"><img loading="lazy" alt="提前 3 天 · 营期 / 3 days · Dates" src="visual-three.png"><b><span lang="zh">提前 3 天 · 营期</span><span lang="en">3 days · Dates</span> ↗</b></a><a href="visual-two.png" target="_blank" rel="noopener"><img loading="lazy" alt="提前 2 天 · 课程 / 2 days · Classes" src="visual-two.png"><b><span lang="zh">提前 2 天 · 课程</span><span lang="en">2 days · Classes</span> ↗</b></a><a href="visual-one.png" target="_blank" rel="noopener"><img loading="lazy" alt="最后 1 天 · 提醒 / Last day · Reminder" src="visual-one.png"><b><span lang="zh">最后 1 天 · 提醒</span><span lang="en">Last day · Reminder</span> ↗</b></a><a href="visual-city.png" target="_blank" rel="noopener"><img loading="lazy" alt="深圳城市赛 · 备赛 / Shenzhen · Practice" src="visual-city.png"><b><span lang="zh">深圳城市赛 · 备赛</span><span lang="en">Shenzhen · Practice</span> ↗</b></a></div></div></section>
 <script>
 {const buttons=document.querySelectorAll('#visual button');
 for(const btn of buttons)btn.onclick=()=>{for(const b of buttons){b.setAttribute('aria-pressed',String(b===btn));document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn}}}
 </script><section id="sfk"><small>SFK　 /　 2024-2025</small><div class="line"><h2><span lang="zh">斯芬克 · 教育项目设计</span><span lang="en">SFK · Educational projects</span></h2><a href="sfk.html"><span lang="zh">查看全部 14 个项目</span><span lang="en">All 14 projects · 中文</span> ↗</a></div>
-<article><a href="sfk.html#welfare"><img src="images/project-2.jpg" alt=""><span lang="zh">「狗医生」义卖节</span><span lang="en">Dr Dog charity fair</span> ↗</a><a href="sfk.html#practice"><img src="images/project-11.jpg" alt=""><span lang="zh">超新星：未来动画力量</span><span lang="en">Supernova animation showcase</span> ↗</a><a href="sfk.html#practice"><img src="images/project-14.jpg" alt=""><span lang="zh">触摸光影：非视觉摄影节</span><span lang="en">Non-visual photography festival</span> ↗</a></article></section>
-<footer id="contact"><div><strong>Keyi Chen　/　陈柯屹</strong><br><span lang="zh">曼彻斯特大学 · 教育领导力硕士</span><span lang="en">MA Educational Leadership · The University of Manchester</span></div><a href="mailto:chenkeyikk@163.com">chenkeyikk@163.com ↗</a></footer></body></html>
+<article><a href="sfk.html#project-9"><img src="images/project-9-1.jpg" alt="深圳湾观鸟影像计划"><span lang="zh">深圳湾观鸟影像计划</span><span lang="en">Photography at Shenzhen Bay</span> ↗</a><a href="sfk.html#project-11"><img src="images/project-11-6.jpg" alt="超新星 · 动画展映"><span lang="zh">超新星 · 动画展映</span><span lang="en">Supernova screening</span> ↗</a><a href="sfk.html#project-14"><img src="images/project-14-3.jpg" alt="触摸光影 · 非视觉摄影"><span lang="zh">触摸光影 · 非视觉摄影</span><span lang="en">Non-visual photography</span> ↗</a></article></section>
+<section id="experience"><small>INTERACTIVE　 /　 PERSONAL PROJECT</small>
+<div class="feature"><div class="copy"><small><span lang="zh">摄影　·　声音　/　约 2 分钟</span><span lang="en">PHOTOGRAPHY & SOUND　/　2 MIN</span></small><h3><span lang="zh">看不见的摄影</span><span lang="en">Framing by Ear</span></h3><p><span lang="zh">先听脚步和枝叶声，再移动取景框。按下快门，看看你为声音留下了怎样的画面。</span><span lang="en">Listen for footsteps and rustling leaves, then move the frame. Release the shutter to discover what you have included and what you have left out.</span></p><a class="start" href="framing.html"><span lang="zh">开始取景</span><span lang="en">Try it · 中文</span> ↗</a><details><summary><span lang="zh">从摄影工作坊到手机原型</span><span lang="en">From workshop to prototype</span></summary><p><span lang="zh">在「触摸光影」活动中，学生和视障伙伴借助声音与触觉结对创作。我把其中的取景选择做成个人练习，用同一张活动照片和不同裁切呈现视角变化。</span><span lang="en">At Touching Light, students and partners with visual impairments made photographs together. This personal study uses one documentary photograph to explore how framing changes what we notice.</span></p><p><span lang="zh">我用 AI 辅助编写网页交互。声景为模拟音效，也提供文字线索和点选构图。这个练习探讨取景，无法模拟视障者的真实经验。</span><span lang="en">I used AI to help code the prototype. Synthesised sounds have text alternatives, and taps can replace dragging. This is an exercise in framing, not a simulation of visual impairment.</span></p></details></div><a class="art" href="framing.html" aria-label="体验看不见的摄影 · Chinese interactive prototype"><img src="frame-cover.png" alt=""><img src="frame-choice.png" alt=""></a></div></section>
+<style>
+@media(min-width:701px){#work .case-index{grid-template-columns:repeat(3,minmax(0,1fr))}#work .case-index button{min-height:138px}#about p{max-width:36em}#about{grid-template-columns:1fr 32%;padding:34px 6%}#about h1{font-size:clamp(50px,6vw,72px);line-height:1.15}#about img{max-width:265px}}
+#about p{line-height:1.85}#about b{color:#ffbd83}#work .study:focus{outline:none}
+#work .reviewrow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reviewrow div{border-top:1px solid #666;padding-top:15px}
+.reviewrow strong{color:#ffd496}
+.reviewrow p{margin:4px 0}
+#visual .prints b{line-height:1.5}
+#visual .prints img{cursor:zoom-in}
+#visual .prints{align-items:start}
+#visual .spread:not([hidden]){align-items:start}
+#visual .spread>div:first-child{position:sticky;top:24px}
+#visual .filters{margin-top:16px}
+#sfk article img{aspect-ratio:4/3;object-fit:cover}
+#sfk article{margin-top:18px}
+#sfk .line>a{color:var(--amber)}
+#experience .art{max-height:385px}
+#experience .art img{max-width:170px}
+#experience .feature h3{font-size:clamp(28px,4vw,44px)}
+#experience{padding-top:26px}
+#experience>small{display:none}
+#visual .browse{display:none}
+#viewer{width:min(94vw,960px);max-height:94dvh;background:#161616;color:white;padding:0;border:0;border-radius:10px}
+#viewer::backdrop{background:#000d}
+#viewer div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;position:sticky;top:0;background:#161616}
+#viewer img{display:block;max-width:100%;max-height:78dvh;width:auto;height:auto;margin:auto;cursor:zoom-in}
+#viewer img.large{max-width:none;max-height:none;cursor:zoom-out}
+#viewer button,#visual .browse button{border:1px solid #666;border-radius:24px;font:inherit;padding:6px 14px;min-height:42px}
+@media(max-width:840px){
+#visual .spread>div:first-child{position:static}
+#visual .prints{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+#visual .prints a{flex:0 0 91%;scroll-snap-align:center;min-width:0}
+#visual .browse{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:#ffbe80}
+#visual .browse button{padding:4px 18px}
+#work .reviewrow{grid-template-columns:1fr;gap:12px}
+#sfk article{grid-template-columns:1fr}
+#sfk article a:last-child{display:block}
+#sfk article img{aspect-ratio:1.75}
+#experience .feature{display:block}
+#experience .art{max-height:245px}
+#experience .copy{padding:22px}
+nav[aria-label=Portfolio]{gap:10px 14px;font-size:14px;justify-content:space-between}
+nav[aria-label=Portfolio] strong{width:auto;flex:1 0 65%;order:-2}
+nav #language{order:-1}
+#about img{width:85px;height:106px;object-fit:cover}
+#about h1{margin:12px 0 32px;font-size:36px}
+#about b{font-size:14px}
+#about p{margin:14px 0;font-size:15px}
+#about a{margin:6px 14px 0 0;font-size:14px}
+#about small{letter-spacing:.04em;font-size:10px}
+#work .case-summary{display:none}
+#work .case-index button{gap:1px;padding:10px 14px}
+#work,#visual,#sfk{padding-top:38px}
+#guide iframe{max-height:62svh!important}
+}
+@media(max-width:480px){#viewer div{font-size:14px}#viewer button{padding:6px 10px}#about h1{font-size:30px}#about img{width:72px;height:90px}#about b{display:block;line-height:1.6}}
+</style>
+<dialog id="viewer" aria-label="作品大图 / Full view"><div><button id="prev" aria-label="上一张">←</button><span id="num"></span><button id="zoom">＋ / −</button><button id="next" aria-label="下一张">→</button><button id="shut" aria-label="关闭">✕</button></div><img alt=""></dialog>
+<script>
+(()=>{
+const viewer=document.querySelector('#viewer'),pic=viewer.querySelector('img');let group=[],index=0;
+function draw(i){index=(i+group.length)%group.length;pic.classList.remove('large');pic.src=group[index].href;pic.alt=group[index].querySelector('img').alt;viewer.querySelector('#num').textContent=(index+1)+' / '+group.length;viewer.scrollTo(0,0)}
+viewer.querySelector('#shut').onclick=()=>viewer.close();
+viewer.querySelector('#prev').onclick=()=>draw(index-1);
+viewer.querySelector('#next').onclick=()=>draw(index+1);
+viewer.querySelector('#zoom').onclick=pic.onclick=()=>{pic.classList.toggle('large');viewer.scrollTo(0,0)};
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')draw(index-1);if(e.key==='ArrowRight')draw(index+1)};
+for(const row of document.querySelectorAll('.prints')){
+const cards=[...row.querySelectorAll('a')];let at=0;
+let controls=document.createElement('div');controls.className='browse';controls.innerHTML='<button aria-label="上一张">←</button><span>1 / '+cards.length+'</span><button aria-label="下一张">→</button>';row.after(controls);
+row.onscroll=()=>{at=Math.min(cards.length-1,Math.round(row.scrollLeft/(cards[0].offsetWidth+12)));controls.querySelector('span').textContent=(at+1)+' / '+cards.length};
+controls.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>row.scrollTo({left:((at+(i?1:-1)+cards.length)%cards.length)*(cards[0].offsetWidth+12)}));
+cards.forEach((a,i)=>a.onclick=e=>{if(!viewer.showModal||e.ctrlKey||e.metaKey)return;e.preventDefault();group=cards;draw(i);viewer.showModal()})}
+})()
+</script><footer id="contact"><div><strong>Keyi Chen　/　陈柯屹</strong><br><span lang="zh">曼彻斯特大学 · 教育领导力硕士</span><span lang="en">MA Educational Leadership · The University of Manchester</span></div><a href="mailto:chenkeyikk@163.com">chenkeyikk@163.com ↗</a></footer></body></html>

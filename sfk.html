@@ -80,8 +80,8 @@
             <h2 class="section-title">关于我</h2>
             <p class="about-text">
                 英国曼彻斯特大学教育领导力硕士，拥有 4 年教育行业经验。<br>
-                曾任新东方斯芬克深圳校区背提项目负责人，从 0 到 1 架构并交付 10+ 原创赛事活动，链接 20+ 合作伙伴。<br>
-                热衷于在公益服务与艺术设计中寻找平衡点，以专业的项目管理能力，驱动具有社会责任感的跨界实践。
+                在新东方斯芬克深圳校区负责艺术实践项目，与艺术中心、公益机构和行业导师合作，独立策划并执行 10 余个原创项目，累计吸引 100 余人参与。<br>
+                学生的作品有不同的去处：动画短片在艺术中心展映，公益探访后的绘画用于义卖，鸟类主题设计由合作机构制成实物。
             </p>
         </div>
     </section>
@@ -136,5 +136,25 @@
 
     <script src="offline.js"></script>
     <script src="script.js"></script>
-</body>
+<style>
+html:not(.edit-view) #adjust-toggle-btn{display:none!important}
+.project-card{scroll-margin-top:100px}
+.project-card.picked{outline:2px solid #eb9439;outline-offset:5px}
+.archive-home{position:fixed;z-index:980;bottom:18px;right:18px;background:#202020;color:white;font:14px/1.6 "Microsoft YaHei",sans-serif;border-radius:40px;padding:10px 16px;text-decoration:none}
+</style>
+<a class="archive-home" href="index.html#sfk">← 返回作品集</a>
+<script>
+if(location.search==='?edit')document.documentElement.classList.add('edit-view');
+function focusProject(){
+ const id=location.hash.match(/^#project-(\d+)$/);
+ document.querySelectorAll('.picked').forEach(el=>el.classList.remove('picked'));
+ if(!id)return true;
+ const card=document.querySelector('.project-card[data-project-id="'+id[1]+'"]');
+ if(!card)return false;
+ card.classList.add('picked');
+ requestAnimationFrame(()=>card.scrollIntoView({behavior:'instant',block:'center'}));return true;
+}
+window.addEventListener('load',()=>{if(!focusProject()){const monitor=new MutationObserver(()=>{if(focusProject())monitor.disconnect()});monitor.observe(document.querySelector('#projects-container'),{childList:true,subtree:true})}});
+window.addEventListener('hashchange',focusProject);
+</script></body>
 </html>
